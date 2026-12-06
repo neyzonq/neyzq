@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TbiNpqiz21UaFv75oiv0nVGeUwuPy2PR7wNTe3Z8YMs=' 'sha256-hGx9bok4cWp/k99xkWI1C8ITJrv3C8KTGMrrpXlSSH8='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.lanyard.rest; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TbiNpqiz21UaFv75oiv0nVGeUwuPy2PR7wNTe3Z8YMs=' 'sha256-Ctscez+LiTGqUkQ3IJ6KDXyWia2wL87ox6o62DQAp7o='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.lanyard.rest; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#23090c">
@@ -11,8 +11,8 @@
     <meta name="description" content="Страница личного профиля">
     <meta property="og:type" content="profile">
     <script>try { if (localStorage.getItem('bio-theme') === 'light') document.documentElement.classList.add('light-theme'); } catch {}</script>
-    <link rel="icon" href="assets/dark.png" data-theme-icon>
-    <link rel="apple-touch-icon" href="assets/dark.png" data-theme-icon>
+    <link rel="icon" type="image/png" href="assets/nz-icon.png">
+    <link rel="apple-touch-icon" href="assets/nz-icon.png">
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="styles.css">
     <!-- ДАННЫЕ ПРОФИЛЯ
@@ -430,9 +430,6 @@ document.addEventListener('DOMContentLoaded', () => {
         themeToggle.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
         themeToggle.querySelector('.theme-toggle-icon').textContent = light ? '☾' : '☼';
         document.querySelector('meta[name="theme-color"]').content = light ? '#ffedef' : '#23090c';
-        document.querySelectorAll('link[data-theme-icon]').forEach((link) => {
-            link.href = light ? 'assets/light.png' : 'assets/dark.png';
-        });
     }
     applyTheme(document.documentElement.classList.contains('light-theme'));
     themeToggle.addEventListener('click', () => {
