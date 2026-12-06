@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TbiNpqiz21UaFv75oiv0nVGeUwuPy2PR7wNTe3Z8YMs=' 'sha256-hGx9bok4cWp/k99xkWI1C8ITJrv3C8KTGMrrpXlSSH8='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.lanyard.rest; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#23090c">
+    <title>neyzq</title>
+    <meta name="description" content="Страница личного профиля">
+    <meta property="og:type" content="profile">
+    <script>try { if (localStorage.getItem('bio-theme') === 'light') document.documentElement.classList.add('light-theme'); } catch {}</script>
+    <link rel="icon" href="assets/dark.png" data-theme-icon>
+    <link rel="apple-touch-icon" href="assets/dark.png" data-theme-icon>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- ДАННЫЕ ПРОФИЛЯ
+         Измени значения в JSON ниже, сохраняя кавычки и запятые.
+         Ссылки начинаются с https://. Новые изображения положи в assets.
+         Для символа < в тексте используй \u003c. -->
+    <script type="application/json" id="profile-settings">
+{
+    "name": "neyzq",
+    "navName": "",
+    "bio": "every dm mutten",
+    "badge": "NZ",
+    "avatar": "assets/neyzq-avatar.png",
+    "navAvatar": "",
+    "avatarDecoration": "assets/neyzq-frame.png",
+    "banner": "assets/neyzq-banner.png",
+    "siteLabel": "Мой сайт",
+    "siteUrl": "",
+    "siteBadgeImage": "assets/emodz.jpg",
+    "discord": "neyzon11",
+    "discordId": "",
+    "showDiscordStatus": true,
+    "telegramName": "@neyzonq",
+    "telegramUrl": "https://t.me/neyzonq",
+    "marketName": "Serjik23030",
+    "marketUrl": "https://funpay.com/users/13164640/",
+    "setup": [
+        {
+            "label": "Процессор",
+            "name": "Intel Core i3-12100F BOX",
+            "details": "4 ядра, до 4,3 ГГц",
+            "priceRub": 12403,
+            "image": "assets/setup-i3-12100f.jpg",
+            "url": "https://www.dns-shop.ru/product/83cbe4b40712ed20/processor-intel-core-i3-12100f-box/"
+        },
+        {
+            "label": "Видеокарта",
+            "name": "Sinotex RTX 2060 SUPER Ninja",
+            "details": "8 ГБ GDDR6",
+            "priceRub": 34769,
+            "image": "assets/setup-rtx-2060-super.jpg",
+            "url": "https://www.dns-shop.ru/product/8a02abbce7ebd582/videokarta-sinotex-geforce-rtx-2060-super-ninja-nf206sg86f/"
+        },
+        {
+            "label": "SSD",
+            "name": "Kingston NV3, 1 ТБ",
+            "details": "M.2 NVMe",
+            "priceRub": 16900,
+            "image": "assets/setup-nv3.jpg",
+            "url": "https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/"
+        },
+        {
+            "label": "Оперативная память",
+            "name": "Netac DDR4-3200, 16 ГБ",
+            "details": "1×16 ГБ",
+            "priceRub": 13499,
+            "image": "assets/setup-netac.jpg",
+            "url": "https://www.dns-shop.ru/product/9bcb55a79136d582/operativnaa-pamat-ddr4-udimm-netac-nty3d4p32sp-16k-16-gb/"
+        },
+        {
+            "label": "Монитор",
+            "name": "AOC Q27G4ZR, 27″",
+            "details": "2560×1440, 240 Гц",
+            "priceRub": 21499,
+            "image": "assets/setup-q27g4zr.jpg",
+            "url": "https://www.dns-shop.ru/product/dc396e9da40cd582/27-monitor-aoc-q27g4zr-cernyj/"
+        },
+        {
+            "label": "Наушники",
+            "name": "ARDOR GAMING Vault",
+            "details": "Bluetooth 5.2, до 28 ч",
+            "priceRub": 4599,
+            "image": "assets/setup-vault.jpg",
+            "url": "https://www.dns-shop.ru/product/676a2f27c7c3ed20/besprovodnyeprovodnye-nausniki-ardor-gaming-vault-cernyj-2023/"
+        },
+        {
+            "label": "Мышь",
+            "name": "Logitech G703",
+            "details": "LIGHTSPEED, 25 600 dpi",
+            "priceRub": 4330,
+            "image": "assets/setup-g703.jpg",
+            "url": "https://www.dns-shop.ru/product/6600d6380ee1ed20/mys-besprovodnaaprovodnaa-logitech-g703-910-005644-cernyj/"
+        },
+        {
+            "label": "Клавиатура",
+            "name": "AJAZZ AK680MAX, розовая",
+            "details": "магнитная, 65%",
+            "priceRub": 4199,
+            "image": "assets/setup-ak680max.jpg",
+            "url": "https://www.dns-shop.ru/product/457501ab9ae07a48/klaviatura-provodnaa-ajazz-ak680max-cvet-rozovyj/"
+        }
+    ],
+    "usdRub": 83.3782
+}
+    </script>
+</head>
+
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="stars-canvas"></canvas>
+
+    <div class="top-nav" id="topNav">
+        <div class="top-nav-inner">
+        <nav>
+            <div class="nav-left">
+                <div class="nav-avatar"><img src="assets/neyzq-avatar.png" alt="ava"></div>
+                <span class="nav-name">neyzq</span>
+            </div>
+            <div class="nav-icons">
+                <button type="button" class="icn" id="navCopyDiscord" aria-label="Копировать Discord" title="Копировать Discord">
+                    <svg viewBox="0 0 620 512" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M524.5 69.8a1.5 1.5 0 0 0 -.8-.7A485.1 485.1 0 0 0 404.1 32a1.8 1.8 0 0 0 -1.9 .9 337.5 337.5 0 0 0 -14.9 30.6 447.8 447.8 0 0 0 -134.4 0 309.5 309.5 0 0 0 -15.1-30.6 1.9 1.9 0 0 0 -1.9-.9A483.7 483.7 0 0 0 116.1 69.1a1.7 1.7 0 0 0 -.8 .7C39.1 183.7 18.2 294.7 28.4 404.4a2 2 0 0 0 .8 1.4A487.7 487.7 0 0 0 176 479.9a1.9 1.9 0 0 0 2.1-.7A348.2 348.2 0 0 0 208.1 430.4a1.9 1.9 0 0 0 -1-2.6 321.2 321.2 0 0 1 -45.9-21.9 1.9 1.9 0 0 1 -.2-3.1c3.1-2.3 6.2-4.7 9.1-7.1a1.8 1.8 0 0 1 1.9-.3c96.2 43.9 200.4 43.9 295.5 0a1.8 1.8 0 0 1 1.9 .2c2.9 2.4 6 4.9 9.1 7.2a1.9 1.9 0 0 1 -.2 3.1 301.4 301.4 0 0 1 -45.9 21.8 1.9 1.9 0 0 0 -1 2.6 391.1 391.1 0 0 0 30 48.8 1.9 1.9 0 0 0 2.1 .7A486 486 0 0 0 610.7 405.7a1.9 1.9 0 0 0 .8-1.4C623.7 277.6 590.9 167.5 524.5 69.8zM222.5 337.6c-29 0-52.8-26.6-52.8-59.2S193.1 219.1 222.5 219.1c29.7 0 53.3 26.8 52.8 59.2C275.3 311 251.9 337.6 222.5 337.6zm195.4 0c-29 0-52.8-26.6-52.8-59.2S388.4 219.1 417.9 219.1c29.7 0 53.3 26.8 52.8 59.2C470.7 311 447.5 337.6 417.9 337.6z"/>
+                    </svg>
+                </button>
+                <span class="sep">/</span>
+                <a data-link="telegram" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">
+                    <svg viewBox="0 0 548 512" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z"/>
+                    </svg>
+                </a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить светлую тему" aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+                    <span class="theme-toggle-label">Тема</span>
+                </button>
+            </div>
+        </nav>
+        <hr>
+        </div>
+    </div>
+
+    <div id="app">
+        <main id="home-view" class="view active">
+            <div class="hero-section">
+                <div class="card-container">
+                    <div class="card profile-card">
+                        <div class="banner">
+                            <img src="assets/neyzq-banner.png" alt="Banner">
+                            <div class="banner-overlay"></div>
+                        </div>
+
+                        <div class="profile-body">
+                    <div class="profile-top-row">
+                        <div class="avatar-wrapper">
+                            <img src="assets/neyzq-avatar.png" alt="Avatar" class="avatar" id="main-avatar">
+                            <img src="assets/neyzq-frame.png" alt="" class="avatar-decoration">
+                            <span class="status-dot" id="status-dot" data-status="unknown" aria-hidden="true"></span>
+                            <span class="presence-label" id="presence-label" role="status">Статус неизвестен</span>
+                            <span class="indicator-dot"></span>
+                            <span class="status-oval">
+                                <img src="assets/emodz.jpg" alt="">
+                                <a target="_blank" rel="noopener noreferrer">Мой сайт</a>
+                            </span>
+                        </div>
+                        <div class="profile-meta">
+                            <div class="name-row">
+                                <span class="name">neyzq</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="profile-description"><span class="bio-text">every dm mutten</span> <span class="server-tag"><svg class="bolt-svg" viewBox="0 0 16 16" width="12" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="0" width="4" height="2" fill="#9fa2ae"/><rect x="4" y="2" width="2" height="2" fill="#9fa2ae"/><rect x="6" y="2" width="4" height="2" fill="#ccc"/><rect x="10" y="2" width="2" height="2" fill="#9fa2ae"/><rect x="2" y="4" width="2" height="2" fill="#9fa2ae"/><rect x="4" y="4" width="2" height="2" fill="#ccc"/><rect x="6" y="4" width="2" height="2" fill="#ccc"/><rect x="8" y="4" width="2" height="2" fill="#fff"/><rect x="10" y="4" width="2" height="2" fill="#ccc"/><rect x="4" y="6" width="2" height="2" fill="#9fa2ae"/><rect x="6" y="6" width="2" height="2" fill="#ccc"/><rect x="8" y="6" width="2" height="2" fill="#fff"/><rect x="6" y="8" width="2" height="2" fill="#9fa2ae"/><rect x="8" y="8" width="2" height="2" fill="#ccc"/><rect x="10" y="8" width="2" height="2" fill="#9fa2ae"/><rect x="4" y="10" width="2" height="2" fill="#9fa2ae"/><rect x="6" y="10" width="2" height="2" fill="#ccc"/><rect x="8" y="10" width="2" height="2" fill="#ccc"/><rect x="2" y="12" width="2" height="2" fill="#9fa2ae"/><rect x="4" y="12" width="2" height="2" fill="#ccc"/><rect x="6" y="12" width="2" height="2" fill="#9fa2ae"/><rect x="6" y="14" width="4" height="2" fill="#9fa2ae"/></svg> <span class="tag-text">NZ</span></span></p>
+
+                    <div class="divider"></div>
+
+                    <div class="contact-grid">
+                        <button type="button" class="contact-button dc-btn" id="discord-card">
+                            <svg class="contact-icon-svg" viewBox="0 -28.5 256 256" xmlns="http://www.w3.org/2000/svg"><g><path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="#f56475" fill-rule="nonzero"/></g></svg>
+                            <div class="contact-text">
+                                <span class="contact-label">Copy Discord</span>
+                                <span class="contact-value">neyzon11</span>
+                            </div>
+                            <svg class="contact-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </button>
+
+                        <a target="_blank" rel="noopener noreferrer" class="contact-button tg-btn">
+                            <svg class="contact-icon-svg telegram-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 18.2 19c-.2 1-0.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7 13.4 2.6 12c-1-.3-1-1 .2-1.5L20 3.7c.8-.3 1.7.2 1.4.9Z" fill="currentColor"/></svg>
+                            <div class="contact-text">
+                                <span class="contact-label">Message on Telegram</span>
+                                <span class="contact-value">@neyzonq</span>
+                            </div>
+                            <svg class="contact-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 13v5H6V5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+
+                        <a target="_blank" rel="noopener noreferrer" class="contact-button fp-btn market-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" class="market-icon">
+                                <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">F</text>
+                            </svg>
+                            <div class="contact-text">
+                                <span class="contact-label">Funpay Marketplace</span>
+                                <span class="contact-value">Serjik23030</span>
+                            </div>
+                            <svg class="contact-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 13v5H6V5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="scroll-indicator animate-in" id="scrollIndicator" aria-label="К сетапу">
+            <span class="mouse"><span class="wheel"></span></span>
+        </button>
+    </div>
+
+        <section class="setup-section">
+            <div class="inner">
+                <h2 class="reveal">Setup</h2>
+                <p class="subtitle reveal reveal-delay-1">PC Parts &amp; Accessories</p>
+                <div class="setup-grid reveal reveal-delay-2">
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/83cbe4b40712ed20/processor-intel-core-i3-12100f-box/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-i3-12100f.jpg" alt="">
+                        <span class="setup-name">Intel Core i3-12100F BOX</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/8a02abbce7ebd582/videokarta-sinotex-geforce-rtx-2060-super-ninja-nf206sg86f/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-rtx-2060-super.jpg" alt="">
+                        <span class="setup-name">Sinotex RTX 2060 SUPER Ninja</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-nv3.jpg" alt="">
+                        <span class="setup-name">Kingston NV3, 1 ТБ</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/9bcb55a79136d582/operativnaa-pamat-ddr4-udimm-netac-nty3d4p32sp-16k-16-gb/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-netac.jpg" alt="">
+                        <span class="setup-name">Netac DDR4-3200, 16 ГБ</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/dc396e9da40cd582/27-monitor-aoc-q27g4zr-cernyj/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-q27g4zr.jpg" alt="">
+                        <span class="setup-name">AOC Q27G4ZR, 27″</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/676a2f27c7c3ed20/besprovodnyeprovodnye-nausniki-ardor-gaming-vault-cernyj-2023/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-vault.jpg" alt="">
+                        <span class="setup-name">ARDOR GAMING Vault</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/6600d6380ee1ed20/mys-besprovodnaaprovodnaa-logitech-g703-910-005644-cernyj/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-g703.jpg" alt="">
+                        <span class="setup-name">Logitech G703</span>
+                    </a>
+                    <a class="setup-card reveal" href="https://www.dns-shop.ru/product/457501ab9ae07a48/klaviatura-provodnaa-ajazz-ak680max-cvet-rozovyj/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/setup-ak680max.jpg" alt="">
+                        <span class="setup-name">AJAZZ AK680MAX, розовая</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="full-setup-wrap">
+            <button type="button" class="full-setup-btn" id="openSpecsBtn">
+                <span>Full Setup</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </button>
+        </div>
+
+    </main>
+
+    <footer>
+        <p class="footer-creator">Created by neyzq</p>
+        <p class="footer-copy">© 2026.</p>
+    </footer>
+</div>
+
+    <div class="toast" id="copy-toast" role="status">
+        <div class="toast-icon">✓</div>
+        <span class="toast-message"></span>
+    </div>
+
+        <dialog id="specsModal" class="specs-modal" aria-label="Full Setup">
+        <div class="specs-modal-backdrop" id="specsBackdrop"></div>
+        <div class="specs-modal-dialog">
+            <button type="button" class="specs-modal-close" id="closeSpecsBtn" aria-label="Закрыть">✕</button>
+            <div class="specs-modal-content">
+                <div class="specs-group">
+                    <div class="specs-group-head"><h3 class="specs-group-title">Комплектующие</h3><span class="specs-price-badge">—</span></div>
+                    <div class="specs-table">
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect width="2" height="1" x="18" y="14"></rect><rect width="2" height="1" x="18" y="11"></rect><rect width="2" height="1" x="18" y="8"></rect><rect width="2" height="1" x="18" y="5"></rect><rect width="2" height="1" y="14"></rect><rect width="2" height="1" y="11"></rect><rect width="2" height="1" y="8"></rect><rect width="2" height="1" y="5"></rect><rect width="1" height="2" x="5" y="18"></rect><rect width="1" height="2" x="8" y="18"></rect><rect width="1" height="2" x="11" y="18"></rect><rect width="1" height="2" x="14" y="18"></rect><rect width="1" height="2" x="5"></rect><rect width="1" height="2" x="8"></rect><rect width="1" height="2" x="11"></rect><rect width="1" height="2" x="14"></rect><path d="M3,17H17V3H3ZM4,4H16V16H4Z"></path><path d="M6,14h8V6H6ZM7,7h6v6H7Z"></path></svg></span><span>Процессор</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/83cbe4b40712ed20/processor-intel-core-i3-12100f-box/" target="_blank" rel="noopener noreferrer">Intel Core i3-12100F BOX · 4 ядра, до 4,3 ГГц</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2,4V3H0V4H1V16H2V15H20V4ZM19,14H2V5H19Z"></path><path d="M14.5,12A2.5,2.5,0,1,0,12,9.5,2.51,2.51,0,0,0,14.5,12Zm0-4A1.5,1.5,0,1,1,13,9.5,1.5,1.5,0,0,1,14.5,8Z"></path><rect width="7" height="1" x="4" y="17"></rect><rect width="1" height="5" x="4" y="7"></rect><rect width="1" height="5" x="8" y="7"></rect></svg></span><span>Видеокарта</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/8a02abbce7ebd582/videokarta-sinotex-geforce-rtx-2060-super-ninja-nf206sg86f/" target="_blank" rel="noopener noreferrer">Sinotex RTX 2060 SUPER Ninja · 8 ГБ GDDR6</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2,0V20H18V0ZM3,1H5V3H6V1H8V3H9V1h2V3h1V1h2V3h1V1h2V5H3ZM17,19H3V6H17Z"></path><rect width="3" height="1" x="6" y="9"></rect><rect width="3" height="1" x="6" y="12"></rect><rect width="3" height="1" x="6" y="15"></rect><rect width="3" height="1" x="11" y="9"></rect><rect width="3" height="1" x="11" y="12"></rect><rect width="3" height="1" x="11" y="15"></rect></svg></span><span>SSD</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/" target="_blank" rel="noopener noreferrer">Kingston NV3, 1 ТБ · M.2 NVMe</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M0,3V15H20V3ZM19,14H1V4H19Z"></path><rect width="16" height="1" x="2" y="17"></rect><rect width="2" height="4" x="3" y="7"></rect><rect width="2" height="4" x="7" y="7"></rect><rect width="2" height="4" x="15" y="7"></rect><rect width="2" height="4" x="11" y="7"></rect></svg></span><span>Оперативная память</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/9bcb55a79136d582/operativnaa-pamat-ddr4-udimm-netac-nty3d4p32sp-16k-16-gb/" target="_blank" rel="noopener noreferrer">Netac DDR4-3200, 16 ГБ · 1×16 ГБ</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="specs-group">
+                    <div class="specs-group-head"><h3 class="specs-group-title">Периферия</h3><span class="specs-price-badge">—</span></div>
+                    <div class="specs-table">
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span>Монитор</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/dc396e9da40cd582/27-monitor-aoc-q27g4zr-cernyj/" target="_blank" rel="noopener noreferrer">AOC Q27G4ZR, 27″ · 2560×1440, 240 Гц</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span>Наушники</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/676a2f27c7c3ed20/besprovodnyeprovodnye-nausniki-ardor-gaming-vault-cernyj-2023/" target="_blank" rel="noopener noreferrer">ARDOR GAMING Vault · Bluetooth 5.2, до 28 ч</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><line x1="12" y1="6" x2="12" y2="10"/></svg></span><span>Мышь</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/6600d6380ee1ed20/mys-besprovodnaaprovodnaa-logitech-g703-910-005644-cernyj/" target="_blank" rel="noopener noreferrer">Logitech G703 · LIGHTSPEED, 25 600 dpi</a></div>
+                        </div>
+                        <div class="specs-row">
+                            <div class="specs-prop"><span class="specs-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/></svg></span><span>Клавиатура</span></div>
+                            <div class="specs-val"><a class="specs-link" href="https://www.dns-shop.ru/product/457501ab9ae07a48/klaviatura-provodnaa-ajazz-ak680max-cvet-rozovyj/" target="_blank" rel="noopener noreferrer">AJAZZ AK680MAX, розовая · магнитная, 65%</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="specs-summary-card">
+                    <div class="specs-summary-item"><span class="specs-summary-name">Комплектующие</span><span class="specs-summary-val">—</span></div>
+                    <div class="specs-summary-item"><span class="specs-summary-name">Периферия</span><span class="specs-summary-val">—</span></div>
+                    <div class="specs-summary-divider"></div>
+                    <div class="specs-summary-item specs-summary-total"><span class="specs-summary-name">Итого</span><span class="specs-summary-val specs-total-highlight">—</span></div>
+                    <p class="specs-summary-note">Оценка по найденным ценам на 6 декабря 2026 г.</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const byId = (id) => document.getElementById(id);
+    let profile = {};
+    try { profile = JSON.parse(byId('profile-settings').textContent) || {}; } catch {
+        console.error('Проверь JSON в блоке «ДАННЫЕ ПРОФИЛЯ».');
+    }
+
+    const text = (selector, value) => {
+        if (typeof value === 'string') document.querySelector(selector).textContent = value;
+    };
+    function setLink(link, value) {
+        link.removeAttribute('href');
+        if (typeof value !== 'string' || !value.trim().startsWith('https://')) return;
+        try {
+            const url = new URL(value.trim());
+            if (url.protocol === 'https:' && !url.username && !url.password) link.href = url.href;
+        } catch {}
+    }
+    function setImage(image, value) {
+        if (typeof value === 'string' && /^assets\/[a-z0-9_-][a-z0-9_.-]*\.(avif|gif|jpe?g|png|webp)$/i.test(value)) {
+            image.src = value;
+        }
+    }
+    const nick = typeof profile.name === 'string' && profile.name.trim() ? profile.name : 'Твой ник';
+    document.title = nick;
+    text('.name-row .name', nick);
+    text('.nav-name', profile.navName || nick);
+    text('.bio-text', profile.bio);
+    text('.tag-text', profile.badge);
+    text('.status-oval a', profile.siteLabel);
+    text('.dc-btn .contact-value', profile.discord || 'username');
+    text('.tg-btn .contact-value', profile.telegramName || '@username');
+    text('.market-btn .contact-value', profile.marketName || 'username');
+    text('.footer-creator', 'Created by ' + nick);
+    setImage(document.querySelector('.banner img'), profile.banner);
+    setImage(document.querySelector('.nav-avatar img'), profile.navAvatar || profile.avatar);
+    setImage(byId('main-avatar'), profile.avatar);
+    setImage(document.querySelector('.avatar-decoration'), profile.avatarDecoration);
+    setImage(document.querySelector('.status-oval img'), profile.siteBadgeImage);
+    setLink(document.querySelector('.status-oval a'), profile.siteUrl);
+    for (const link of document.querySelectorAll('.tg-btn, .nav-icons a[data-link="telegram"]')) setLink(link, profile.telegramUrl);
+    setLink(document.querySelector('.market-btn'), profile.marketUrl);
+
+    document.querySelectorAll('.setup-card').forEach((card, index) => {
+        const entry = profile.setup?.[index];
+        if (!entry) return;
+        card.querySelector('.setup-name').textContent = entry.name;
+        card.querySelector('img').alt = '';
+        setImage(card.querySelector('img'), entry.image);
+        setLink(card, entry.url);
+    });
+    document.querySelectorAll('.specs-row').forEach((row, index) => {
+        const entry = profile.setup?.[index];
+        if (!entry) return;
+        row.querySelector('.specs-prop > span:last-child').textContent = entry.label;
+        const link = row.querySelector('.specs-link');
+        link.textContent = entry.details ? entry.name + ' · ' + entry.details : entry.name;
+        setLink(link, entry.url);
+    });
+    const rubleFormat = new Intl.NumberFormat('ru-RU');
+    const groups = document.querySelectorAll('.specs-group');
+    let entryIndex = 0;
+    const totals = Array.from(groups, (group) => {
+        const rows = group.querySelectorAll('.specs-row').length;
+        const entries = profile.setup?.slice(entryIndex, entryIndex + rows) || [];
+        entryIndex += rows;
+        if (entries.length !== rows || entries.some(({ priceRub }) => !Number.isFinite(priceRub) || priceRub < 0)) return null;
+        return entries.reduce((sum, { priceRub }) => sum + priceRub, 0);
+    });
+    const grandTotal = totals.every((price) => price !== null) ? totals.reduce((sum, price) => sum + price, 0) : null;
+    function showPrice(element, rubles, separator) {
+        if (rubles === null) return;
+        element.textContent = '≈ ' + rubleFormat.format(rubles) + ' ₽';
+        if (Number.isFinite(profile.usdRub) && profile.usdRub > 0) {
+            const dollars = document.createElement('span');
+            dollars.className = 'specs-usd';
+            dollars.textContent = ' ' + separator + rubleFormat.format(Math.round(rubles / profile.usdRub)) + ' $';
+            element.append(dollars);
+        }
+    }
+    groups.forEach((group, index) => showPrice(group.querySelector('.specs-price-badge'), totals[index], '· ≈ '));
+    document.querySelectorAll('.specs-summary-val').forEach((amount, index) => {
+        showPrice(amount, [...totals, grandTotal][index], '· ≈ ');
+    });
+
+    const themeToggle = byId('themeToggle');
+    function applyTheme(light) {
+        document.documentElement.classList.toggle('light-theme', light);
+        themeToggle.setAttribute('aria-pressed', String(light));
+        themeToggle.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
+        themeToggle.querySelector('.theme-toggle-icon').textContent = light ? '☾' : '☼';
+        document.querySelector('meta[name="theme-color"]').content = light ? '#ffedef' : '#23090c';
+        document.querySelectorAll('link[data-theme-icon]').forEach((link) => {
+            link.href = light ? 'assets/light.png' : 'assets/dark.png';
+        });
+    }
+    applyTheme(document.documentElement.classList.contains('light-theme'));
+    themeToggle.addEventListener('click', () => {
+        const light = !document.documentElement.classList.contains('light-theme');
+        applyTheme(light);
+        try { localStorage.setItem('bio-theme', light ? 'light' : 'dark'); } catch {}
+    });
+
+    const toast = byId('copy-toast');
+    let toastTimer;
+    function showToast(message) {
+        toast.querySelector('.toast-message').textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+    async function copyDiscord() {
+        if (typeof profile.discord !== 'string' || !profile.discord.trim()) {
+            showToast('Discord пока не указан');
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(profile.discord);
+            showToast('Скопировано!');
+        } catch {
+            showToast('Discord: ' + profile.discord);
+        }
+    }
+    const discordId = /^\d{17,20}$/.test(profile.discordId) ? profile.discordId : '';
+    const discordUrl = discordId ? 'https://discord.com/users/' + discordId : '';
+    const discordControls = [byId('discord-card'), byId('navCopyDiscord')];
+    if (discordUrl) {
+        text('.dc-btn .contact-label', 'Discord Profile');
+        discordControls.forEach((control) => {
+            const link = document.createElement('a');
+            link.className = control.className;
+            link.id = control.id;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.setAttribute('aria-label', 'Открыть профиль Discord ' + profile.discord);
+            setLink(link, discordUrl);
+            link.append(...control.childNodes);
+            control.replaceWith(link);
+        });
+    } else {
+        discordControls.forEach((control) => control.addEventListener('click', copyDiscord));
+    }
+
+    const specsModal = byId('specsModal');
+    byId('closeSpecsBtn').addEventListener('click', () => specsModal.close());
+    byId('specsBackdrop').addEventListener('click', () => specsModal.close());
+    byId('openSpecsBtn').addEventListener('click', () => specsModal.showModal());
+
+    const statusDot = byId('status-dot');
+    const presenceLabel = byId('presence-label');
+    const labels = {
+        online: 'В сети',
+        idle: 'Отошёл',
+        dnd: 'Не беспокоить',
+        offline: 'Не в сети',
+        unknown: 'Статус неизвестен'
+    };
+    function setPresence(status) {
+        const current = Object.hasOwn(labels, status) ? status : 'unknown';
+        statusDot.dataset.status = current;
+        if (presenceLabel.textContent !== labels[current]) presenceLabel.textContent = labels[current];
+    }
+    // Этот запрос включается только для указанного публичного профиля Lanyard.
+    if (discordId && profile.showDiscordStatus === true) {
+        async function refreshStatus() {
+            try {
+                const response = await fetch('https://api.lanyard.rest/v1/users/' + discordId, {
+                    cache: 'no-store',
+                    signal: AbortSignal.timeout(8000)
+                });
+                if (!response.ok) {
+                    setPresence('unknown');
+                    return;
+                }
+                const { data, success } = await response.json();
+                setPresence(success ? data?.discord_status : 'unknown');
+            } catch {
+                setPresence('unknown');
+            }
+        }
+        refreshStatus();
+        setInterval(refreshStatus, 30000);
+    }
+
+    if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        applyTiltAndBlur('.card-container', '.profile-card');
+    }
+    const reveal = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.1 });
+        reveal.forEach((element) => observer.observe(element));
+    } else {
+        reveal.forEach((element) => element.classList.add('visible'));
+    }
+});
+
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+    if (glow) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    }
+});
+
+function applyTiltAndBlur(containerSelector, panelSelector) {
+    const containers = document.querySelectorAll(containerSelector);
+    containers.forEach(container => {
+        const panel = panelSelector ? container.querySelector(panelSelector) : container;
+        if (!panel) return;
+        if (container.dataset.tiltApplied) return;
+        container.dataset.tiltApplied = "true";
+
+        panel.style.transition = 'transform 0.1s ease-out, border 0.4s ease';
+        panel.style.transformStyle = 'preserve-3d';
+        panel.style.willChange = 'transform';
+
+        let rafId = null;
+        let pendingX = 0;
+        let pendingY = 0;
+        let cachedRect = null;
+        const divisor = 100;
+
+        function applyTransform() {
+            rafId = null;
+            const cx = cachedRect.width / 2;
+            const cy = cachedRect.height / 2;
+            const rotateX = (cy - pendingY) / divisor;
+            const rotateY = (pendingX - cx) / divisor;
+            panel.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+
+        container.addEventListener('mousemove', (e) => {
+            pendingX = e.clientX - cachedRect.left;
+            pendingY = e.clientY - cachedRect.top;
+            if (!rafId) rafId = requestAnimationFrame(applyTransform);
+        });
+
+        container.addEventListener('mouseleave', () => {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            panel.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+
+        container.addEventListener('mouseenter', (e) => {
+            cachedRect = panel.getBoundingClientRect();
+            pendingX = e.clientX - cachedRect.left;
+            pendingY = e.clientY - cachedRect.top;
+        });
+    });
+}
+
+const starsCanvas = document.getElementById('stars-canvas');
+const ctx = starsCanvas ? starsCanvas.getContext('2d') : null;
+let particleFrame = 0;
+let particles = [];
+let particleColor = '#ff5368';
+let particleSizeMultiplier = 1;
+let particleLineAlpha = 0.16;
+
+const syncParticleTheme = () => {
+    if (document.documentElement.classList.contains('light-theme')) {
+        particleColor = '#c52b43';
+        particleSizeMultiplier = 1.4;
+        particleLineAlpha = 0.22;
+        return;
+    }
+    particleColor = '#ff5368';
+    particleSizeMultiplier = 1.1;
+    particleLineAlpha = 0.16;
+};
+
+const resizeParticles = () => {
+    if (!starsCanvas || !ctx) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    starsCanvas.width = Math.floor(starsCanvas.offsetWidth * ratio);
+    starsCanvas.height = Math.floor(starsCanvas.offsetHeight * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(160, Math.max(55, Math.round(starsCanvas.offsetWidth * starsCanvas.offsetHeight / 12000)));
+    particles = Array.from({ length: count }, () => ({
+        x: Math.random() * starsCanvas.offsetWidth,
+        y: Math.random() * starsCanvas.offsetHeight,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        size: 1 + 2.2 * Math.random(),
+        alpha: 0.25 + 0.55 * Math.random(),
+        alphaSpeed: 0.4 + 0.8 * Math.random(),
+        alphaPhase: Math.random() * Math.PI * 2
+    }));
+};
+
+if (starsCanvas && ctx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pointer = { x: -9999, y: -9999 };
+    const moveParticles = (event) => {
+        const rect = starsCanvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+    };
+    const resetPointer = () => { pointer.x = -9999; pointer.y = -9999; };
+    syncParticleTheme();
+    resizeParticles();
+    new MutationObserver(syncParticleTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', resizeParticles);
+    window.addEventListener('pointermove', moveParticles);
+    document.addEventListener('pointerleave', resetPointer);
+
+    const animateParticles = (time) => {
+        const width = starsCanvas.offsetWidth;
+        const height = starsCanvas.offsetHeight;
+        ctx.clearRect(0, 0, width, height);
+        for (const particle of particles) {
+            const dx = pointer.x - particle.x;
+            const dy = pointer.y - particle.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 170 && distance > 0.01) {
+                particle.vx += dx / distance * 0.012;
+                particle.vy += dy / distance * 0.012;
+            }
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vx *= 0.995;
+            particle.vy *= 0.995;
+            particle.vx += (Math.random() - 0.5) * 0.008;
+            particle.vy += (Math.random() - 0.5) * 0.008;
+            if (particle.x < -10) particle.x = width + 10;
+            if (particle.x > width + 10) particle.x = -10;
+            if (particle.y < -10) particle.y = height + 10;
+            if (particle.y > height + 10) particle.y = -10;
+            const pulse = 0.55 + 0.45 * Math.sin(time / 1000 * particle.alphaSpeed + particle.alphaPhase);
+            ctx.globalAlpha = Math.min(1, particle.alpha * pulse * particleSizeMultiplier);
+            ctx.fillStyle = particleColor;
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        for (let index = 0; index < particles.length; index += 1) {
+            for (let peerIndex = index + 1; peerIndex < particles.length; peerIndex += 1) {
+                const first = particles[index];
+                const second = particles[peerIndex];
+                const distance = Math.hypot(first.x - second.x, first.y - second.y);
+                if (distance < 140) {
+                    ctx.globalAlpha = (1 - distance / 140) * particleLineAlpha;
+                    ctx.strokeStyle = particleColor;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(first.x, first.y);
+                    ctx.lineTo(second.x, second.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        ctx.globalAlpha = 1;
+        particleFrame = requestAnimationFrame(animateParticles);
+    };
+    particleFrame = requestAnimationFrame(animateParticles);
+}
+
+const scrollIndicator = document.getElementById('scrollIndicator');
+if (scrollIndicator) {
+    scrollIndicator.addEventListener('animationend', () => {
+        scrollIndicator.classList.remove('animate-in');
+        scrollIndicator.classList.add('ready');
+    });
+
+    scrollIndicator.addEventListener('click', () => {
+        document.querySelector('.setup-section').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (scrollIndicator.classList.contains('ready')) {
+            if (window.scrollY > 50) {
+                scrollIndicator.classList.add('fade-out');
+            } else {
+                scrollIndicator.classList.remove('fade-out');
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>
